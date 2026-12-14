@@ -1,26 +1,144 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --mr-paper: #fcfcfa;
+  --mr-canvas: #e4e4e0;
+  --mr-soft: #f2f2ee;
+  --mr-ink: #0c0c0c;
+  --mr-ink-body: #45453f;
+  --mr-ink-muted: #62625c;
+  --mr-border-subtle: rgba(12, 12, 12, 0.141);
+  --mr-border-dark: rgba(252, 252, 250, 0.18);
+  --mr-dark-raised: #1b1b1a;
+  --mr-dark-muted: #a5a59e;
+  --mr-cyan: #00aeef;
+  --mr-magenta: #ec008c;
+  --mr-yellow: #ffed00;
+  --mr-red: #ed1c24;
+  --mr-green: #00bf5d;
+  --mr-blue: #3d5bff;
+  --font-anton: "Anton", Impact, sans-serif;
+  --font-archivo: "Archivo", "Inter", system-ui, sans-serif;
+  --font-plex-mono: "IBM Plex Mono", "Consolas", ui-monospace, monospace;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-archivo);
+  --font-mono: var(--font-plex-mono);
+  --font-display: var(--font-anton);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  background-color: var(--mr-canvas);
+  -webkit-font-smoothing: antialiased;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--mr-canvas);
+  color: var(--mr-ink);
+  font-family: var(--font-archivo);
+  line-height: 1.5;
+  overflow-x: clip;
+}
+
+/* Registration Crosshair Mark */
+.mr-regmark {
+  position: relative;
+  width: 17px;
+  height: 17px;
+  display: inline-block;
+  color: currentColor;
+  flex-shrink: 0;
+}
+.mr-regmark-circle {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 11px;
+  height: 11px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+}
+.mr-regmark-h {
+  position: absolute;
+  top: 8px;
+  left: 0;
+  width: 17px;
+  height: 1px;
+  background-color: currentColor;
+}
+.mr-regmark-v {
+  position: absolute;
+  top: 0;
+  left: 8px;
+  width: 1px;
+  height: 17px;
+  background-color: currentColor;
+}
+
+/* Corner Crop Marks */
+.mr-paper-wrap {
+  position: relative;
+  width: 100%;
+}
+.mr-crop {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+  z-index: 2;
+}
+.mr-crop--tl { top: -18px; left: -18px; }
+.mr-crop--tr { top: -18px; right: -18px; transform: rotate(90deg); }
+.mr-crop--br { bottom: -18px; right: -18px; transform: rotate(180deg); }
+.mr-crop--bl { bottom: -18px; left: -18px; transform: rotate(270deg); }
+.mr-crop-v {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 1px;
+  height: 14px;
+  background-color: var(--mr-ink);
+}
+.mr-crop-h {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 14px;
+  height: 1px;
+  background-color: var(--mr-ink);
+}
+
+/* Typography helpers */
+.font-anton {
+  font-family: var(--font-anton);
+}
+.font-plex {
+  font-family: var(--font-plex-mono);
+}
+
+/* Tilted Platform Stickers */
+.mr-sticker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  background-color: var(--mr-paper);
+  border: 1px solid var(--mr-ink);
+  font-family: var(--font-plex-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--mr-ink);
+  box-shadow: 2px 2px 0 var(--mr-ink);
+  transition: transform 0.2s ease;
+}
+.mr-sticker:hover {
+  transform: rotate(0deg) translateY(-2px) !important;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
 }
